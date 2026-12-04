@@ -5,3 +5,4 @@ __pycache__
 *.pyc
 .old.py
 .venv
+target/

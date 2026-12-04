@@ -1,7 +1,7 @@
 use std::fs;
 use std::time;;
 
-struct LpstReader {
+pub struct LpstReader {
     file: &mut impl Read,
     echo: mut Vec<u8>,
     time: time::Instant,
@@ -24,7 +24,7 @@ impl LpstReader {
     pub fn read(&mut self) -> Vec<u8> {
         // TODO: correct way to do this
         // TODO: chunk / deferred?
-        let mut buf = Vec::new(); 
+        let mut buf = Vec::new();
         let _size = fs::read_to_end(self.file, &buf)?; // TODO: handle error
         buf
     }
